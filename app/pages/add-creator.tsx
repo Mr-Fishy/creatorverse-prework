@@ -1,5 +1,4 @@
 import type { Route } from "./+types/add-creator";
-
 import { useState } from "react";
 import { useNavigate } from "react-router";
 
@@ -8,7 +7,7 @@ import { FormButton, FormInput, FormTextArea } from "~/components/form";
 
 export function meta({ }: Route.MetaArgs) {
   return [
-    { title: "Creatoverse" },
+    { title: "Creatorverse | New" },
     { name: "description", content: "A CodePath prework that lets you view, add, and delete creators from a database!" },
   ];
 }
@@ -18,8 +17,10 @@ export default function ViewCreator() {
   const [formData, setFormData] = useState({
     name: "",
     url: "",
+    imageURL: "",
     description: ""
   });
+  const [isDisabledSave, setIsDisabledSave] = useState<boolean>(true);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -27,6 +28,11 @@ export default function ViewCreator() {
     setFormData(
       (prev) => ({ ...prev, [name]: value })
     );
+
+    if (formData.name && formData.url && formData.description)
+      setIsDisabledSave(false);
+    else
+      setIsDisabledSave(true);
   }
 
   const handleSubmit = async (e: React.SubmitEvent) => {
@@ -43,7 +49,7 @@ export default function ViewCreator() {
     <div className="flex flex-col gap-4">
       <h2 className="text-2xl font-medium">Add a New Creator to the List!</h2>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <FormInput
           label="Creator Name"
           name="name"
@@ -64,6 +70,15 @@ export default function ViewCreator() {
           placeholder="https://youtube.com/..."
         />
 
+        <FormInput
+          label="Creator Image URL"
+          name="imageURL"
+          type="imageURL"
+          value={formData.imageURL}
+          onChange={handleChange}
+          placeholder="https://google.com/image/..."
+        />
+
         <FormTextArea
           label="Description"
           name="description"
@@ -73,7 +88,7 @@ export default function ViewCreator() {
           placeholder="Describe them!"
         />
 
-        <FormButton type="submit" variant="primary">
+        <FormButton type="submit" variant="primary" className="w-fit" disabled={isDisabledSave}>
           Save
         </FormButton>
       </form>

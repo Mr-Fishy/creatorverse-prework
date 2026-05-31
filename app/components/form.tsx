@@ -71,7 +71,7 @@ export function FormButton({
 }: FormButtonProps) {
   return (
     <Button
-      className="disabled:opacity-50"
+      className="disabled:opacity-50 disabled:active:scale-none disabled:cursor-default"
       {...props}
     >
       {children}

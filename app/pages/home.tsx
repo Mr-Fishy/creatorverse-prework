@@ -6,7 +6,7 @@ import { CreatorCard, CreatorGridContainer } from "~/components/creator-card";
 
 export function meta({ }: Route.MetaArgs) {
   return [
-    { title: "Creatoverse" },
+    { title: "Creatorverse" },
     { name: "description", content: "A CodePath prework that lets you view, add, and delete creators from a database!" },
   ];
 }
@@ -32,21 +32,21 @@ export default function Home() {
 
   return (
     <div>
-      <CreatorGridContainer>
-        {isLoading ? (
+      {isLoading ? (
+        <div className="w-full h-full">
           <p>Loading...</p>
-        ) : (
-          <>
-            {creators.length > 0 ? (
-              creators.map((creator) => (
-                <CreatorCard id={creator.id} name={creator.name} url={creator.url} />
-              ))
-            ) : (
-              <p>No creators found. Add some!</p>
-            )}
-          </>
-        )}
-      </CreatorGridContainer>
+        </div>
+      ) : (
+        <CreatorGridContainer>
+          {creators.length > 0 ? (
+            creators.map((creator) => (
+              <CreatorCard id={creator.id} name={creator.name} url={creator.url} />
+            ))
+          ) : (
+            <p>No creators found. Add some!</p>
+          )}
+        </CreatorGridContainer>
+      )}
     </div>
   );
 }

@@ -17,7 +17,7 @@ export function Button({
     primary: "bg-primary-600 text-text-50 hover:bg-primary-700 focus:ring-primary-500",
     secondary: "bg-background-200 text-text-900 hover:bg-background-300 focus:ring-background-400",
     accent: "bg-accent-600 text-text-50 hover:bg-accent-700 focus:ring-accent-500",
-    danger: "bg-red-600 text-white hover:bg-red-700 focus:ring-red-500",
+    danger: "bg-red-700 text-white hover:bg-red-800 focus:ring-red-600",
   }
 
   return (
