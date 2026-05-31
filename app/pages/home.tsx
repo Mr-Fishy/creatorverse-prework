@@ -1,9 +1,8 @@
-import { useEffect, useState } from "react";
-import { Link, type MetaArgs } from "react-router";
-
 import type { Route } from "./+types/home";
+import { useEffect, useState } from "react";
+
 import supabase from "~/libs/supabase";
-import CreatorCard from "~/components/creator-card";
+import { CreatorCard, CreatorGridContainer } from "~/components/creator-card";
 
 export function meta({ }: Route.MetaArgs) {
   return [
@@ -13,6 +12,7 @@ export function meta({ }: Route.MetaArgs) {
 }
 
 export default function Home() {
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [creators, setCreators] = useState<any[]>([]);
 
   useEffect(() => {
@@ -23,6 +23,8 @@ export default function Home() {
         console.error("Error fetching creators: ", error);
       else
         setCreators(data || []);
+
+      setIsLoading(false);
     }
 
     fetchCreators();
@@ -30,18 +32,21 @@ export default function Home() {
 
   return (
     <div>
-      <Link to="/new">Add New Creator</Link>
-
-      <div className="creator-grid">
-        {/* TODO: Abstract to CreatorCard */}
-        {creators.length > 0 ? (
-          creators.map((creator) => (
-            <CreatorCard id={creator.id} name={creator.id} url={creator.url} />
-          ))
+      <CreatorGridContainer>
+        {isLoading ? (
+          <p>Loading...</p>
         ) : (
-          <p>No creators found. Add some!</p>
+          <>
+            {creators.length > 0 ? (
+              creators.map((creator) => (
+                <CreatorCard id={creator.id} name={creator.name} url={creator.url} />
+              ))
+            ) : (
+              <p>No creators found. Add some!</p>
+            )}
+          </>
         )}
-      </div>
+      </CreatorGridContainer>
     </div>
   );
 }

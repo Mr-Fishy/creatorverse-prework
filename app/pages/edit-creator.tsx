@@ -1,6 +1,6 @@
-import type { MetaArgs } from "react-router";
+import type { Route } from "./+types/edit-creator";
 
-export function meta({ }: MetaArgs) {
+export function meta({ }: Route.MetaArgs) {
   return [
     { title: "Creatoverse" },
     { name: "description", content: "A CodePath prework that lets you view, add, and delete creators from a database!" },

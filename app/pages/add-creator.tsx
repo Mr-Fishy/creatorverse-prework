@@ -1,9 +1,12 @@
-import { useState } from "react";
-import { useNavigate, type MetaArgs } from "react-router";
-import { FormButton, FormInput, FormTextArea } from "~/components/form";
-import supabase from "~/libs/supabase";
+import type { Route } from "./+types/add-creator";
 
-export function meta({ }: MetaArgs) {
+import { useState } from "react";
+import { useNavigate } from "react-router";
+
+import supabase from "~/libs/supabase";
+import { FormButton, FormInput, FormTextArea } from "~/components/form";
+
+export function meta({ }: Route.MetaArgs) {
   return [
     { title: "Creatoverse" },
     { name: "description", content: "A CodePath prework that lets you view, add, and delete creators from a database!" },
@@ -37,8 +40,8 @@ export default function ViewCreator() {
   };
 
   return (
-    <div>
-      <h2>Add a New Creator</h2>
+    <div className="flex flex-col gap-4">
+      <h2 className="text-2xl font-medium">Add a New Creator to the List!</h2>
 
       <form onSubmit={handleSubmit}>
         <FormInput
@@ -58,7 +61,7 @@ export default function ViewCreator() {
           value={formData.url}
           onChange={handleChange}
           required
-          placeholder="https://youtube.come/..."
+          placeholder="https://youtube.com/..."
         />
 
         <FormTextArea
