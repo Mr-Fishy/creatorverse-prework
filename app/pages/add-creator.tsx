@@ -12,7 +12,7 @@ export function meta({ }: Route.MetaArgs) {
   ];
 }
 
-export default function ViewCreator() {
+export default function AddCreator() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: "",
@@ -20,7 +20,8 @@ export default function ViewCreator() {
     imageURL: "",
     description: ""
   });
-  const [isDisabledSave, setIsDisabledSave] = useState<boolean>(true);
+
+  const isDisabledSave = !formData.name || !formData.url || !formData.description;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -28,14 +29,9 @@ export default function ViewCreator() {
     setFormData(
       (prev) => ({ ...prev, [name]: value })
     );
-
-    if (formData.name && formData.url && formData.description)
-      setIsDisabledSave(false);
-    else
-      setIsDisabledSave(true);
   }
 
-  const handleSubmit = async (e: React.SubmitEvent) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const { error } = await supabase.from("creators").insert([formData]);
 

@@ -40,7 +40,13 @@ export default function Home() {
         <CreatorGridContainer>
           {creators.length > 0 ? (
             creators.map((creator) => (
-              <CreatorCard id={creator.id} name={creator.name} url={creator.url} />
+              <CreatorCard
+                key={creator.id}
+                id={creator.id}
+                name={creator.name}
+                url={creator.url}
+                media={creator.imageURL}
+              />
             ))
           ) : (
             <p>No creators found. Add some!</p>

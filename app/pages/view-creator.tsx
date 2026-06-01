@@ -44,19 +44,20 @@ export default function ViewCreator() {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-row bg-background-50 border border-background-100 rounded-xl shadow-sm p-6">
-        <div className="flex flex-col gap-4">
+      <div className="flex flex-row bg-background-50 border border-background-100 rounded-xl shadow-sm">
+        <div className="flex flex-col gap-4 p-6 w-full">
           <h2 className="text-2xl font-medium">{creator.name}</h2>
 
           <p className="text-sm">{creator.description}</p>
 
-          <ExternalButtonLink href={creator.url}>Visit Channel</ExternalButtonLink>
+          <ExternalButtonLink href={creator.url} className="w-fit">Visit Channel</ExternalButtonLink>
         </div>
 
         {creator.imageURL && (
-          <div>
+          <div className="flex flex-row-reverse max-w-1/3">
             <img
               src={creator.imageURL}
+              className="rounded-r-xl h-auto aspect-square overflow-hidden object-cover"
             />
           </div>
         )}
